@@ -1,0 +1,9 @@
+tag,group,security_histories,introduced,rules
+ext,AI,296,274,32
+ext,PreAI,334,324,30
+ext_sgfull,AI,299,276,33
+ext_sgfull,PreAI,339,329,32
+ext_paired,AI,234,122,26
+ext_paired,PreAI,201,92,20
+ext_paired_sgfull,AI,237,124,27
+ext_paired_sgfull,PreAI,204,92,22

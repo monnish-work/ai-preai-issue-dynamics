@@ -1,0 +1,3 @@
+group,repositories,identity_agreement_median_pct,identity_agreement_IQR,identity_agreement_pooled_pct,event_agreement_median_pct,event_agreement_IQR,repos_below_80pct_identity
+AI-declared,34,94.5,89.2-98.0,84.4,95.6,91.2-99.0,4
+Pre-AI,34,81.2,71.1-91.7,80.5,78.8,63.2-92.5,15

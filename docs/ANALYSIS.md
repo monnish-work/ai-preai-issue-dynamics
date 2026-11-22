@@ -52,7 +52,7 @@ The mapping from rules to quality attributes follows the professor's replication
 - 37 rules (6,493 findings, e.g. `python:S5958` broad `pytest.raises`, `python:S5778`) do not appear in the package's mapping, because they did not occur in its dataset. We keep SonarQube's own classification for them, which is the rule the package states ("mapped consistently with SonarQube classification").
 - 9 rules that SonarQube assigns to *several* qualities (e.g. `python:S6729`, `python:S6709`; 2,405 findings) are marked "Excluded" in the package. We assign them to their highest-severity quality. The sensitivity run `MAPPING=strict` drops them exactly as the package does (`results_*/v2_sens_strict_mapping/`): no conclusion changes.
 
-The package does not pin tool versions in its scripts (it checks the installed version at run time), so our versions are recorded in [`tool_versions.txt`](../tool_versions.txt). The package uses more Semgrep bundles (`p/owasp-top-ten`, `p/cwe-top-25`, `p/secrets`, …); our two frozen bundles are a subset, so our security counts are lower bounds. Re-running Semgrep with the extra bundles would need the laptop scan setup (about 2 hours for the 300 commits).
+The package does not pin tool versions in its scripts (it checks the installed version at run time), so our versions are recorded in [`tool_versions.txt`](../tool_versions.txt). The package uses more Semgrep bundles (`p/owasp-top-ten`, `p/cwe-top-25`, `p/secrets`, …). Since version 4 they were all run as well ([UPDATE_22_NOVEMBER.md](UPDATE_22_NOVEMBER.md) §6): for Python they add only 2–5 security issue histories per group and no result changes.
 
 ## 3. Statistical approach
 

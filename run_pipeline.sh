@@ -34,6 +34,22 @@ for t in ext_paired ext phaseC_paired phaseC; do
   TIERS=S SUBDIR=v2_sens_strict_tier $PY scripts/analyze_v2.py $t > /dev/null
   $PY scripts/process_metrics.py $t > /dev/null
 done
+echo "==> 22 November analyses: paired Wilcoxon (all / >= 10 stars / strict pairs), lifetimes in days, tracker by group, declared files"
+for t in ext ext_paired; do
+  $PY scripts/analyze_v3.py $t > /dev/null
+  $PY scripts/validation_by_group.py $t > /dev/null
+  $PY scripts/declared_files.py $t > /dev/null
+done
+$PY scripts/manual_check_new.py > /dev/null      # automatic part of the check on the new repositories (verdicts: results_ext/v3/manual_check_new_repos.csv)
+if [ -f data/archives/semgrep_full.tar.xz ]; then
+  echo "==> Semgrep with the replication-package bundles"
+  mkdir -p data/semgrep_full && tar -xJf data/archives/semgrep_full.tar.xz -C data/semgrep_full
+  $PY scripts/semgrep_merge.py data/semgrep_full/store_index.csv data/semgrep_full/semgrep_full.json data/semgrep_full/semgrep_tools.json data/semgrep_full/semgrep_tools2.json
+  SEMGREP_FILE=semgrep_full.json OUT_TAG=_sgfull $PY scripts/track.py ext > /dev/null &
+  SEMGREP_FILE=semgrep_full.json OUT_TAG=_paired_sgfull WINDOW_FILE=data/paired_windows.csv $PY scripts/track.py ext > /dev/null &
+  wait
+  for t in ext_sgfull ext_paired_sgfull; do $PY scripts/analyze_v2.py $t > /dev/null; $PY scripts/analyze_v3.py $t > /dev/null; done
+fi
 $PY scripts/make_report.py ext_paired ext
 $PY app/database.py
 echo "==> Finished. Results: docs/RESULTS.md, results_ext*/ ; web app: ./run_app.sh"

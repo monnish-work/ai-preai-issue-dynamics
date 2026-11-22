@@ -1,0 +1,25 @@
+pair_set,attribute,measure,n_pairs,AI_declared_median,PreAI_median,median_difference,pairs_AI_lower,pairs_AI_higher,ties,W,p,rank_biserial_r,p_holm_within_exploratory
+all pairs,maintainability,introduced per KLOC,40,38.947,75.9415,-33.829,30,10,0,226.0,0.0125,-0.4488,0.0876
+all pairs,maintainability,mean density per KLOC,40,14.75,27.0715,-11.731,28,12,0,220.0,0.0098,-0.4634,0.0783
+all pairs,reliability,introduced per KLOC,40,1.968,2.522,-0.3405,23,17,0,331.0,0.2948,-0.1927,1.0
+all pairs,reliability,mean density per KLOC,40,0.6695,0.842,-0.055,22,18,0,386.0,0.7547,-0.0585,1.0
+all pairs,security,introduced per KLOC,40,0.2325,0.397,-0.137,21,13,6,231.0,0.2629,-0.2235,1.0
+all pairs,security,mean density per KLOC,40,0.094,0.147,-0.049,21,14,5,269.0,0.4609,-0.146,1.0
+all pairs,performance,introduced per KLOC,40,0.5,0.0,0.0,10,18,12,121.0,0.0628,0.4039,0.3141
+all pairs,performance,mean density per KLOC,40,0.172,0.0,0.011,9,20,11,125.0,0.0455,0.4253,0.2731
+both >= 10 stars,maintainability,introduced per KLOC,14,35.5135,69.7485,-29.3965,11,3,0,20.0,0.0419,-0.619,0.335
+both >= 10 stars,maintainability,mean density per KLOC,14,15.047,27.2295,-8.186,9,5,0,40.0,0.4631,-0.2381,1.0
+both >= 10 stars,reliability,introduced per KLOC,14,1.7185,3.09,-0.1025,7,7,0,40.0,0.4631,-0.2381,1.0
+both >= 10 stars,reliability,mean density per KLOC,14,0.8845,0.8515,0.223,7,7,0,40.0,0.4631,0.2381,1.0
+both >= 10 stars,security,introduced per KLOC,14,0.226,0.4035,-0.322,8,4,2,26.0,0.3394,-0.3333,1.0
+both >= 10 stars,security,mean density per KLOC,14,0.058,0.274,-0.1265,8,5,1,32.0,0.3757,-0.2967,1.0
+both >= 10 stars,performance,introduced per KLOC,14,0.7125,0.5925,0.0,6,5,3,25.0,0.5195,0.2424,1.0
+both >= 10 stars,performance,mean density per KLOC,14,0.328,0.146,0.011,4,7,3,18.0,0.2061,0.4545,1.0
+strict-rule pairs (tier S),maintainability,introduced per KLOC,25,42.212,74.446,-33.691,18,7,0,105.0,0.1266,-0.3538,0.7599
+strict-rule pairs (tier S),maintainability,mean density per KLOC,25,15.652,26.123,-7.336,17,8,0,119.0,0.2521,-0.2677,1.0
+strict-rule pairs (tier S),reliability,introduced per KLOC,25,2.13,2.876,-0.349,14,11,0,126.0,0.3388,-0.2246,1.0
+strict-rule pairs (tier S),reliability,mean density per KLOC,25,0.62,0.842,-0.115,14,11,0,139.0,0.5424,-0.1446,1.0
+strict-rule pairs (tier S),security,introduced per KLOC,25,0.349,0.414,-0.311,13,9,3,105.0,0.5028,-0.17,1.0
+strict-rule pairs (tier S),security,mean density per KLOC,25,0.147,0.118,-0.025,13,9,3,101.0,0.4245,-0.2016,1.0
+strict-rule pairs (tier S),performance,introduced per KLOC,25,0.786,0.0,0.0,5,12,8,34.0,0.0448,0.5556,0.3134
+strict-rule pairs (tier S),performance,mean density per KLOC,25,0.246,0.0,0.043,5,13,7,33.0,0.0208,0.614,0.1665

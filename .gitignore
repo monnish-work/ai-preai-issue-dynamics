@@ -6,7 +6,6 @@ repos/
 __pycache__/
 .DS_Store
 app/study.db
-app/.secret_key
 data/raw/
 data/raw_phaseC/
 data/raw_phaseD/
@@ -16,3 +15,14 @@ data/derived*/
 data/scan_log.txt
 tool_versions_local.txt
 results*/figures/*.tmp
+semgrep_rescan/store/
+semgrep_rescan/store_index.csv
+semgrep_rescan/semgrep_full.json
+data/semgrep_full/
+data/derived_ext*_sgfull/
+semgrep_rescan/sg_store.tar.xz
+semgrep_rescan/semgrep_python.yml
+semgrep_rescan/semgrep_security-audit.yml
+semgrep_rescan/semgrep_version.txt
+app/.secret_key
+semgrep_rescan/rules/semgrep_secrets.yml

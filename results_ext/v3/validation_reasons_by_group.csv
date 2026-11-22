@@ -1,0 +1,4 @@
+reason,AI-declared,Pre-AI,AI-declared share,Pre-AI share
+file renamed or moved (tracker followed git rename),2089,10675,0.388,0.652
+"flagged line edited, same rule and message",2248,2399,0.418,0.146
+"identical flagged code, SonarQube re-keyed it",1041,3309,0.194,0.202

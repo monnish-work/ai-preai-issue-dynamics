@@ -1,0 +1,24 @@
+repo_set,family,attribute,measure,n_repos,declared_median,other_median,repos_declared_lower,repos_declared_higher,W,p,rank_biserial_r,p_holm
+declared KLOC >= 0.2 and other KLOC >= 0.2,main,all,intro_per_kloc,27,64.8234,36.8078,12,15,139.0,0.2386,0.2646,0.4771
+declared KLOC >= 0.2 and other KLOC >= 0.2,main,all,density_mean,27,18.3597,16.2106,13,14,165.0,0.5781,-0.127,0.5781
+declared KLOC >= 0.2 and other KLOC >= 0.2,main,all,removed_share,26,0.0847,0.3563,18,8,77.0,0.011,-0.5613,0.0331
+declared KLOC >= 0.2 and other KLOC >= 0.2,exploratory,maintainability,intro_per_kloc,27,55.3262,33.8514,11,16,130.0,0.1624,0.3122,1.0
+declared KLOC >= 0.2 and other KLOC >= 0.2,exploratory,maintainability,density_mean,27,16.5124,14.6605,13,14,180.0,0.8408,-0.0476,1.0
+declared KLOC >= 0.2 and other KLOC >= 0.2,exploratory,reliability,intro_per_kloc,27,0.9956,2.2207,14,12,163.0,0.7644,0.0712,1.0
+declared KLOC >= 0.2 and other KLOC >= 0.2,exploratory,reliability,density_mean,27,0.3714,0.7099,15,11,146.0,0.4678,-0.1681,1.0
+declared KLOC >= 0.2 and other KLOC >= 0.2,exploratory,security,intro_per_kloc,27,0.0,0.1068,11,5,68.0,1.0,0.0,1.0
+declared KLOC >= 0.2 and other KLOC >= 0.2,exploratory,security,density_mean,27,0.0,0.0481,12,5,56.0,0.3529,-0.268,1.0
+declared KLOC >= 0.2 and other KLOC >= 0.2,exploratory,performance,intro_per_kloc,27,0.0,0.6399,10,8,80.0,0.8317,0.0643,1.0
+declared KLOC >= 0.2 and other KLOC >= 0.2,exploratory,performance,density_mean,27,0.0,0.1788,12,7,64.0,0.2253,-0.3263,1.0
+any declared code,main,all,intro_per_kloc,40,38.5022,36.6312,21,19,377.0,0.6656,0.0805,0.7082
+any declared code,main,all,density_mean,40,11.4138,15.9419,21,19,340.0,0.3541,-0.1707,0.7082
+any declared code,main,all,removed_share,34,0.0632,0.33,24,9,107.0,0.0014,-0.6185,0.0041
+any declared code,exploratory,maintainability,intro_per_kloc,40,36.8893,32.9483,19,21,371.0,0.6085,0.0951,1.0
+any declared code,exploratory,maintainability,density_mean,40,10.1523,13.9882,21,19,374.0,0.6368,-0.0878,1.0
+any declared code,exploratory,reliability,intro_per_kloc,40,0.0649,1.7692,24,15,361.0,0.694,-0.0744,1.0
+any declared code,exploratory,reliability,density_mean,40,0.0488,0.6449,26,13,284.0,0.1423,-0.2718,0.8536
+any declared code,exploratory,security,intro_per_kloc,40,0.0,0.1939,19,5,91.0,0.0951,-0.3933,0.6657
+any declared code,exploratory,security,density_mean,40,0.0,0.0585,20,5,72.0,0.0136,-0.5569,0.1084
+any declared code,exploratory,performance,intro_per_kloc,40,0.0,0.4866,15,10,159.0,0.9368,0.0215,1.0
+any declared code,exploratory,performance,density_mean,40,0.0,0.1221,17,9,130.0,0.2578,-0.2593,1.0
+exposure (all repos with declared code),context,all,median analysed commits left after introduction,34,8.0,15.0,24,7,117.0,0.0091,-0.5282,

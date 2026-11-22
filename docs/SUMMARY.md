@@ -1,4 +1,15 @@
-# Summary of the November update (version 3)
+# Summary of the 22 November update (version 4)
+
+Details: [UPDATE_22_NOVEMBER.md](UPDATE_22_NOVEMBER.md). In short:
+
+1. **Paired Wilcoxon tests, Holm over 4 main tests.** In the AI-declaration windows, AI-declared repositories introduce fewer issues per KLOC (14.2 vs 41.9; 24 of 34 pairs; Holm p = 0.029) and have a lower mean density (15.4 vs 26.8; Holm p = 0.021). The difference comes from maintainability. Whole history: same direction, smallest Holm p = 0.052.
+2. **Pairs with both repositories ≥ 10 stars (14; 12 in the AI windows):** same direction for introductions (AI-declared lower in 8 of 12 and 10 of 14 pairs), but nothing is significant and the density difference mostly disappears. The main finding is therefore not robust to the star threshold.
+3. **Tracker agreement by group:** 93–95 % (AI-declared) vs 78–81 % (Pre-AI) median identity agreement. In Pre-AI repositories 65–76 % of the disagreements are renamed or moved files that SonarQube does not follow. Check of 40 issue histories from the new repositories against git: all introductions, persistences and removals correct; one identity error (duplicated function).
+4. **Lifetimes in days:** 61–73 % of introduced issues are censored; windows differ a lot in length. Restricted mean lifetime over a common horizon per pair shows no difference (203 vs 188 days, p = 0.40).
+5. **Declared vs other files inside AI-declared repositories:** no difference in issues per KLOC; issues in declared files are removed less often (whole history 8 % vs 36 %, Holm p = 0.033), partly because declared files are younger.
+6. **Semgrep with all replication-package bundles** (10 bundles, every analysed file version): the re-scan reproduces 98.9 % of the original findings and adds only 2–5 security issue histories per group; no result changes.
+
+# Summary of the 10 November update (version 3)
 
 Status of the points raised on 13 October and 9 November. Full details: [RESULTS.md](RESULTS.md) (all tables, generated from the result files), [ANALYSIS.md](ANALYSIS.md) (definitions and methods), [DATASET.md](DATASET.md) (selection), [TRACKER_VALIDATION.md](TRACKER_VALIDATION.md).
 

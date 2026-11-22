@@ -2,13 +2,26 @@
 # setup_mac.sh - set up the project on macOS (or Linux). Everything stays inside this folder (.venv, tools/).
 #   ./setup_mac.sh                  Python environment for the analysis and the web app (needed for everything)
 #   ./setup_mac.sh --with-scanners  also Semgrep, Ruff, SonarQube and SonarScanner (only needed to re-scan repositories)
-# Needs: python3 (3.11 or 3.12; e.g. `brew install python@3.12`) and git (`xcode-select --install`).
+# Needs: git (`xcode-select --install`) and Python 3.11+; if only an older python3 is found (macOS ships 3.9),
+#        uv (https://docs.astral.sh/uv/) is installed into ~/.local/bin and provides Python 3.12 for .venv.
 # For --with-scanners also Java 21 (`brew install openjdk@21`).
 set -e
 cd "$(dirname "$0")"
-PY=${PYTHON:-$(command -v python3.12 || command -v python3)}
-echo "==> Python: $($PY --version)"
-[ -d .venv ] || $PY -m venv .venv
+PY=${PYTHON:-$(command -v python3.12 || command -v python3.11 || command -v python3)}
+OK=$($PY -c 'import sys; print(int(sys.version_info >= (3, 11)))' 2>/dev/null || echo 0)
+if [ -x .venv/bin/python ] && ! .venv/bin/python -c 'import sys; sys.exit(sys.version_info < (3, 11))'; then
+  echo "==> Removing .venv built with $(.venv/bin/python --version) (too old)"; rm -rf .venv
+fi
+if [ ! -d .venv ]; then
+  if [ "$OK" = 1 ]; then
+    echo "==> Python: $($PY --version)"; $PY -m venv .venv
+  else
+    export PATH="$HOME/.local/bin:$PATH"
+    command -v uv >/dev/null 2>&1 || { echo "==> $($PY --version 2>&1) is too old: installing uv to get Python 3.12"; curl -LsSf https://astral.sh/uv/install.sh | sh; }
+    uv venv --seed --python 3.12 .venv
+  fi
+fi
+echo "==> Python in .venv: $(.venv/bin/python --version)"
 .venv/bin/python -m pip install --upgrade pip -q
 .venv/bin/python -m pip install -r requirements.txt
 if [ "$1" == "--with-scanners" ]; then

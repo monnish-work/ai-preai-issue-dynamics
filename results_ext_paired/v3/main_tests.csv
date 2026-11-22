@@ -1,0 +1,13 @@
+pair_set,measure,n_pairs,AI_declared_median,PreAI_median,median_difference,pairs_AI_lower,pairs_AI_higher,ties,W,p,rank_biserial_r,p_holm
+all pairs,Introduced issues per KLOC,34,14.173,41.8675,-16.5145,24,10,0,148.0,0.0096,-0.5025,0.0287
+all pairs,Mean issue density per KLOC,34,15.381,26.763,-9.237,24,10,0,137.0,0.0052,-0.5395,0.0207
+all pairs,Share of introduced issues removed,33,0.143,0.253,-0.101,22,11,0,158.0,0.0279,-0.4367,0.0558
+all pairs,"Restricted mean lifetime (days, common horizon)",33,202.7304,188.3376,3.6344,14,18,1,218.0,0.4,0.1742,0.4
+both >= 10 stars,Introduced issues per KLOC,12,12.757,38.021,-6.94,8,4,0,23.0,0.2334,-0.4103,0.7002
+both >= 10 stars,Mean issue density per KLOC,12,17.769,24.269,-5.057,8,4,0,33.0,0.6772,-0.1538,0.7002
+both >= 10 stars,Share of introduced issues removed,12,0.1465,0.223,-0.1375,8,4,0,19.0,0.1294,-0.5128,0.5176
+both >= 10 stars,"Restricted mean lifetime (days, common horizon)",12,258.2131,285.2807,28.661,3,9,0,25.0,0.3013,0.359,0.7002
+strict-rule pairs (tier S),Introduced issues per KLOC,21,14.44,47.166,-31.996,15,6,0,51.0,0.0239,-0.5584,0.0954
+strict-rule pairs (tier S),Mean issue density per KLOC,21,17.426,21.536,-5.518,14,7,0,78.0,0.2029,-0.3247,0.6088
+strict-rule pairs (tier S),Share of introduced issues removed,21,0.187,0.263,-0.069,12,9,0,86.0,0.3205,-0.2554,0.6409
+strict-rule pairs (tier S),"Restricted mean lifetime (days, common horizon)",21,202.7304,188.3376,-3.5785,11,9,1,94.0,0.7012,-0.1048,0.7012

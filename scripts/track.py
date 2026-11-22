@@ -92,7 +92,7 @@ def load_snapshot(cdir, repo_name, src):
     meta = json.loads((cdir / "meta.json").read_text(encoding="utf-8"))
     h = meta["commit"]
     rows = []
-    sg = cdir / "semgrep.json"
+    sg = cdir / os.environ.get("SEMGREP_FILE", "semgrep.json")   # SEMGREP_FILE=semgrep_full.json: replication-package bundles
     if sg.exists():
         seen = set()
         for r in json.loads(sg.read_text(encoding="utf-8")).get("results", []):

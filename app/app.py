@@ -5,6 +5,7 @@ Run:  python app/app.py        then open http://localhost:5000
 The data comes from app/study.db (build it with: python app/database.py).
 """
 import json
+import os
 import secrets
 import re
 import sqlite3
@@ -319,5 +320,6 @@ if __name__ == "__main__":
     if not DB.exists():
         import database
         database.build()
-    print("\n  Issue Lifelines is running:  http://localhost:5000\n  Stop it with Ctrl+C\n")
-    app.run(host="127.0.0.1", port=5000, debug=False)
+    port = int(os.environ.get("PORT", "5000"))     # macOS: port 5000 is taken by AirPlay Receiver, run_app.sh uses 5050
+    print(f"\n  Issue Lifelines is running:  http://127.0.0.1:{port}\n  Stop it with Ctrl+C\n")
+    app.run(host="127.0.0.1", port=port, debug=False)

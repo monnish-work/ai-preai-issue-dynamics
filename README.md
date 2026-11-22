@@ -8,6 +8,19 @@ This repository contains a longitudinal study of static-analysis issues in Pytho
 - **RQ2 Persistence:** do issues survive for different lengths of time?
 - **RQ3 Remediation:** are security issues removed faster than other issues, and does this differ between the groups?
 
+## What changed in version 4 (22 November 2026)
+
+Answers to the five points of the 22 November review, in [`docs/UPDATE_22_NOVEMBER.md`](docs/UPDATE_22_NOVEMBER.md):
+
+| Point | Where |
+|---|---|
+| Results also for pairs where both repositories have ≥ 10 stars | every v3 table: pair sets *all*, *both ≥ 10 stars*, *strict* |
+| Paired Wilcoxon test; Holm over a few main tests | `scripts/analyze_v3.py`, `results_ext_paired/v3/main_tests.csv` (4 main tests), `exploratory_tests.csv` |
+| Tracker agreement by group; check on the new repositories | `scripts/validation_by_group.py`, `scripts/manual_check_new.py`, `results_*/v3/validation_by_group.csv`, `results_ext/v3/manual_check_new_repos.md` |
+| Lifetimes in days, with caution | restricted mean lifetime over a common horizon per pair; `results_*/v3/lifetime_days.csv`, `censoring_by_group.csv` |
+| Declared files vs other files inside AI-declared repositories | `scripts/declared_files.py`, `results_*/v3/declared_vs_other_tests.csv` |
+| Semgrep with the replication-package bundles | `semgrep_rescan/`, `scripts/semgrep_store.py`, `semgrep_merge.py`, `semgrep_compare.py`; results in `results_ext*_sgfull/` |
+
 ## What changed in version 3 (10 November 2026)
 
 The dataset was extended from 5 to **40 matched pairs** (25 strict-rule pairs, 15 relaxed-rule pairs, all marked), scanned with the same tools and analysed with the same scripts ([`docs/DATASET.md`](docs/DATASET.md) §7–8). Results: [`docs/RESULTS.md`](docs/RESULTS.md); short overview for the supervisor: [`docs/SUMMARY.md`](docs/SUMMARY.md).
@@ -82,8 +95,8 @@ Repository level, all four attributes, AI-declaration windows (34 pairs):
 ## Running it on macOS or Linux
 
 ```bash
-./setup_mac.sh        # once: Python environment in .venv (needs python3 and git)
-./run_app.sh          # web app at http://localhost:5000
+./setup_mac.sh        # once: Python environment in .venv (needs git; gets Python 3.12 with uv if python3 is older)
+./run_app.sh          # web app at http://127.0.0.1:5050 (macOS uses port 5000 for AirPlay)
 ./run_pipeline.sh     # optional: re-computes every result from the archived raw scans (about 1 hour)
 ./setup_mac.sh --with-scanners   # only to re-scan repositories: Semgrep, Ruff, SonarQube, SonarScanner (needs Java 21)
 ```
