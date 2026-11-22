@@ -155,7 +155,7 @@ Semgrep CE 1.178.0 was re-run with all the bundles of the replication package th
 apply). Semgrep rules work inside one file, so instead of re-scanning 2,400 commits, every distinct version of every
 analysed Python file (30,187 file versions; `scripts/semgrep_store.py`) was scanned once, keeping its original path,
 and the findings were mapped back to every commit that contains that version (`scripts/semgrep_merge.py`). The
-re-scan ran on macOS (`semgrep_rescan/run_semgrep_rescan.sh`, plus two short passes for folders named `tools/`,
+re-scan ran on macOS (`semgrep_rescan/run_semgrep_rescan.sh`, plus two short passes, `run_semgrep_tools_dirs.sh` and `run_semgrep_tools_dirs_capital.sh`, for folders named `tools/` and `Tools/`,
 which the first pass skipped because of the project's own `.gitignore`).
 
 Check (`scripts/semgrep_compare.py`, `results_ext/v3/semgrep_rescan_check.csv`): of the 8,694 findings of the
