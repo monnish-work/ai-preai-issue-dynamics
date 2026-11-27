@@ -19,6 +19,7 @@ Answers to the five points of the 22 November review, in [`docs/UPDATE_22_NOVEMB
 | Tracker agreement by group; check on the new repositories | `scripts/validation_by_group.py`, `scripts/manual_check_new.py`, `results_*/v3/validation_by_group.csv`, `results_ext/v3/manual_check_new_repos.md` |
 | Lifetimes in days, with caution | restricted mean lifetime over a common horizon per pair; `results_*/v3/lifetime_days.csv`, `censoring_by_group.csv` |
 | Declared files vs other files inside AI-declared repositories | `scripts/declared_files.py`, `results_*/v3/declared_vs_other_tests.csv` |
+| Introductions normalised by real commits, time and changed lines (26 November) | `scripts/analyze_effort.py`, `results_*/v3/effort_tests.csv`; UPDATE_22_NOVEMBER.md §7 |
 | Semgrep with the replication-package bundles | `semgrep_rescan/`, `scripts/semgrep_store.py`, `semgrep_merge.py`, `semgrep_compare.py`; results in `results_ext*_sgfull/` |
 
 ## What changed in version 3 (10 November 2026)

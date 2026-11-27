@@ -192,3 +192,70 @@ are therefore comparable with the replication package; the remaining limitation 
 5. Security results do not change with the replication-package Semgrep bundles.
 6. The tracker is less in agreement with SonarQube on Pre-AI repositories mostly because of file renames and moves
    that SonarQube does not follow; the check on 40 issues from the new repositories found one identity error.
+
+## 7. Addendum of 26 November: introductions normalised by the amount of development
+
+`scripts/analyze_effort.py`, `results_*/v3/effort_tests.csv`, `effort_by_repo.csv`, `effort_by_group.csv`.
+Introductions per KLOC count all introductions in a window, but the windows contain very different amounts of
+development: the per-commit rate divides by the sampled commits, which are the same within each pair, so it does not
+correct for this. The introductions are now normalised by the development that actually took place between the first
+and the last analysed commit of each window:
+
+- **per KLOC per 100 real commits**: real commits = every non-merge commit in that range (`git rev-list --no-merges`);
+- **per KLOC per year**: calendar length of the window;
+- **per 1,000 changed Python lines**: lines added plus deleted in `.py` files in that range (`git log --numstat`,
+  same excluded folders as for KLOC).
+
+Amount of development per window (medians):
+
+| Window | Group | Real non-merge commits | Changed Python lines | Years | Analysed commits |
+|---|---|---:|---:|---:|---:|
+| AI windows | AI-declared | 65 | 14,650 | 0.58 | 21 |
+| | Pre-AI | 166 | 15,789 | 2.19 | 21 |
+| Whole history | AI-declared | 171 | 27,144 | 1.11 | 30 |
+| | Pre-AI | 223 | 31,382 | 2.62 | 30 |
+
+Wilcoxon signed-rank on the matched pairs; Holm over the three normalisations (the unnormalised rate of section 2 is
+shown for reference only):
+
+| Window | Pair set | Measure | Pairs | AI-declared median | Pre-AI median | Pairs with AI-declared lower | p | p (Holm, 3) |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| AI windows | all | per KLOC (reference) | 34 | 14.2 | 41.9 | 24 | 0.010 | – |
+| | | per KLOC per 100 real commits | 34 | 10.7 | 16.3 | 19 | 0.388 | 0.541 |
+| | | per KLOC per year | 34 | 16.5 | 13.6 | 15 | 0.270 | 0.541 |
+| | | per 1,000 changed lines | 34 | 6.9 | 12.0 | 21 | 0.129 | 0.388 |
+| | ≥ 10 stars | per 1,000 changed lines | 12 | 8.2 | 11.6 | 8 | 0.569 | 1.000 |
+| | strict | per 1,000 changed lines | 21 | 7.7 | 13.3 | 14 | 0.111 | 0.310 |
+| Whole history | all | per KLOC (reference) | 40 | 40.4 | 82.9 | 29 | 0.013 | – |
+| | | per KLOC per 100 real commits | 40 | 16.5 | 27.5 | 24 | 0.390 | 0.518 |
+| | | per KLOC per year | 40 | 29.8 | 26.1 | 19 | 0.259 | 0.518 |
+| | | per 1,000 changed lines | 40 | 9.0 | 14.7 | 27 | 0.007 | **0.021** |
+| | ≥ 10 stars | per 1,000 changed lines | 14 | 9.0 | 14.3 | 9 | 0.194 | 0.388 |
+| | strict | per 1,000 changed lines | 25 | 9.0 | 15.6 | 16 | 0.048 | 0.145 |
+
+Reading:
+- The per-year result in the AI windows reproduces the figure in the 25 November e-mail exactly (AI-declared lower in
+  15 of 34 pairs, p = 0.27). Per 100 real commits over the whole history we also find 24 of 40 pairs, with p = 0.39
+  (0.83 in the e-mail; the difference is probably in how the real commits are counted - here only the commits between
+  the first and the last analysed commit, see `effort_by_repo.csv`).
+- **Normalised by commits or by time, the difference in introductions disappears** in both windows and in every pair
+  set. Most of the difference per KLOC therefore comes from the Pre-AI repositories having more development in their
+  windows (2.5 times as many real commits in the AI windows), not from a lower rate per unit of development.
+- **Normalised by changed lines, AI-declared repositories still introduce fewer issues** (9.0 vs 14.7 per 1,000 changed
+  lines over the whole history, 27 of 40 pairs, Holm p = 0.021; same direction in the AI windows, 21 of 34 pairs, not
+  significant, and in the ≥ 10-star and strict pairs, not significant). AI-declared commits are larger (about the same
+  number of changed lines in far fewer commits), so per commit they introduce as many issues as Pre-AI commits but per
+  changed line somewhat fewer.
+- Conclusion: the main finding of version 4 (fewer introductions per KLOC) is **mostly explained by the amount of
+  development** in the window. Only the per-changed-line rate keeps a difference, over the whole history; it is not
+  robust to the star threshold or to the AI-declaration windows. Issue density (a snapshot measure, section 2) is not
+  affected by this normalisation question.
+
+## 8. Reproduction on macOS (26 November)
+
+The whole pipeline (`./setup_mac.sh && ./run_pipeline.sh`: fresh clones of all repositories, tracking, every
+analysis) was re-run on a MacBook (macOS, Python 3.12). Every main test table (`results_*/v2/repo_tests.csv`,
+`results_*/v3/main_tests.csv`) is identical. Of 59,874 issue histories, 2 differ (one in R2U2/r2u2, one in
+hitranonline/hapiest), which changes a few pooled counts in the last digit; the most likely cause is a different git
+version (rename detection and the Windows-only sparse checkout used for r2u2 in the original scan). The result files
+in the repository are those of the original run.

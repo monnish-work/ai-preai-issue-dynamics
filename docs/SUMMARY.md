@@ -8,6 +8,7 @@ Details: [UPDATE_22_NOVEMBER.md](UPDATE_22_NOVEMBER.md). In short:
 4. **Lifetimes in days:** 61–73 % of introduced issues are censored; windows differ a lot in length. Restricted mean lifetime over a common horizon per pair shows no difference (203 vs 188 days, p = 0.40).
 5. **Declared vs other files inside AI-declared repositories:** no difference in issues per KLOC; issues in declared files are removed less often (whole history 8 % vs 36 %, Holm p = 0.033), partly because declared files are younger.
 6. **Semgrep with all replication-package bundles** (10 bundles, every analysed file version): the re-scan reproduces 98.9 % of the original findings and adds only 2–5 security issue histories per group; no result changes.
+7. **Addendum 26 November - introductions normalised by development** (UPDATE_22_NOVEMBER.md section 7): per KLOC per 100 real commits and per KLOC per year the difference disappears in both windows (e.g. AI windows per year: 15 of 34 pairs, p = 0.27). Per 1,000 changed Python lines AI-declared repositories still introduce fewer issues over the whole history (9.0 vs 14.7, Holm p = 0.021), not in the AI windows. The per-KLOC difference is therefore mostly explained by the amount of development in the windows.
 
 # Summary of the 10 November update (version 3)
 

@@ -39,6 +39,7 @@ for t in ext ext_paired; do
   $PY scripts/analyze_v3.py $t > /dev/null
   $PY scripts/validation_by_group.py $t > /dev/null
   $PY scripts/declared_files.py $t > /dev/null
+  $PY scripts/analyze_effort.py $t > /dev/null
 done
 $PY scripts/manual_check_new.py > /dev/null      # automatic part of the check on the new repositories (verdicts: results_ext/v3/manual_check_new_repos.csv)
 if [ -f data/archives/semgrep_full.tar.xz ]; then

@@ -1,0 +1,13 @@
+pair_set,measure,n_pairs,AI_declared_median,PreAI_median,pairs_AI_lower,pairs_AI_higher,W,p,rank_biserial_r,p_holm_3_normalisations
+all pairs,"Introduced per KLOC (version 4, for reference)",34,14.1708,41.9259,24,10,148.0,0.0096,-0.5025,
+all pairs,Introduced per KLOC per 100 real commits,34,10.6654,16.2726,19,15,246.0,0.388,-0.1731,0.5405
+all pairs,Introduced per KLOC per year,34,16.4988,13.5671,15,19,232.0,0.2702,0.2202,0.5405
+all pairs,"Introduced per 1,000 changed Python lines",34,6.913,11.9685,21,13,208.0,0.1293,-0.3008,0.3879
+both >= 10 stars,"Introduced per KLOC (version 4, for reference)",12,12.7666,38.0227,8,4,23.0,0.2334,-0.4103,
+both >= 10 stars,Introduced per KLOC per 100 real commits,12,6.5254,9.19,7,5,34.0,0.7334,-0.1282,1.0
+both >= 10 stars,Introduced per KLOC per year,12,8.8071,8.4086,7,5,30.0,0.5186,-0.2308,1.0
+both >= 10 stars,"Introduced per 1,000 changed Python lines",12,8.1796,11.6288,8,4,31.0,0.5693,-0.2051,1.0
+strict-rule pairs (tier S),"Introduced per KLOC (version 4, for reference)",21,14.4403,47.2727,15,6,51.0,0.0239,-0.5584,
+strict-rule pairs (tier S),Introduced per KLOC per 100 real commits,21,7.3051,16.7586,13,8,68.0,0.1032,-0.4113,0.3096
+strict-rule pairs (tier S),Introduced per KLOC per year,21,21.5649,16.041,11,10,103.0,0.6827,0.1082,0.6827
+strict-rule pairs (tier S),"Introduced per 1,000 changed Python lines",21,7.6814,13.2795,14,7,69.0,0.1111,-0.4026,0.3096

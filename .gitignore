@@ -21,8 +21,12 @@ semgrep_rescan/semgrep_full.json
 data/semgrep_full/
 data/derived_ext*_sgfull/
 semgrep_rescan/sg_store.tar.xz
+app/.secret_key
+semgrep_rescan/rules/semgrep_secrets.yml
 semgrep_rescan/semgrep_python.yml
 semgrep_rescan/semgrep_security-audit.yml
 semgrep_rescan/semgrep_version.txt
-app/.secret_key
-semgrep_rescan/rules/semgrep_secrets.yml
+data/semgrep_*.json
+data/store_index.csv
+results_phaseC*/manual_validation_sample_new_unchecked.*
+results_phaseC*/v2_sens_strict_tier/

@@ -5,6 +5,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 A, D = ROOT / "data" / "archives", ROOT / "data"
 for f in sorted(A.glob("*.tar.xz")):
+    if f.name == "semgrep_full.tar.xz":
+        continue                    # Semgrep re-scan: unpacked by run_pipeline.sh into data/semgrep_full/
     print("extracting", f.name); tarfile.open(f).extractall(D, filter="data")
 for f in sorted(A.glob("*.zip")):
     if f.name.startswith(("raw_pilot", "derived_pilot", "raw_main_study")):
