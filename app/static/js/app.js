@@ -126,7 +126,7 @@
     main.innerHTML = `
     <header class="page-head">
       <p class="eyebrow">Individual Study · Software Engineering · 2026</p>
-      <h1>Issue Dynamics in AI-Assisted vs. Pre-AI Software</h1>
+      <h1>Issue Dynamics in AI-Declared vs. Pre-AI Software</h1>
       <p>A longitudinal study of Python repositories using Git history and free static-analysis tools. It asks how many quality issues projects have, and also when each issue is introduced, how long it survives, and how it is removed.</p>
       <p class="small muted">Student: <b>Monnish Sayi Reddy Peta</b> · Signed in as <b>${esc(S.me.name)}</b></p>
     </header>

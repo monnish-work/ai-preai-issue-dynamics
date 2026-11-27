@@ -1,5 +1,5 @@
 """
-Issue Lifelines - web app for the study "Issue Dynamics in AI-Assisted vs. Pre-AI Software".
+Issue Lifelines - web app for the study "Issue Dynamics in AI-Declared vs. Pre-AI Software".
 
 Run:  python app/app.py        then open http://localhost:5000
 The data comes from app/study.db (build it with: python app/database.py).
