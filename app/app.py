@@ -311,6 +311,35 @@ def code():
     return jsonify(start=lo, lines=lines[lo - 1:hi], focus=line, found=found, total=len(lines), path=path)
 
 
+
+# ------------------------------------------------------------------ latest results (version 4, 22-26 November)
+def _csv(path):
+    import csv
+    f = HERE.parent / path
+    if not f.exists():
+        return []
+    with open(f, newline="", encoding="utf-8") as fh:
+        return list(csv.DictReader(fh))
+
+
+@app.get("/api/latest")
+def latest():
+    phase = request.args.get("phase", "ext_paired")
+    tag = phase if phase in ("ext", "ext_paired") else "ext_paired"
+    r = f"results_{tag}/v3/"
+    man = _csv("results_ext/v3/manual_check_new_repos.csv")
+    mc = {}
+    for m in man:
+        g = mc.setdefault(m["group"], {"checked": 0, "correct": 0, "by_hand": 0})
+        g["checked"] += 1; g["correct"] += m["verdict"] == "correct"; g["by_hand"] += m["checked_by_hand"] == "True"
+    return jsonify(tag=tag,
+                   main=_csv(r + "main_tests.csv"), effort=_csv(r + "effort_tests.csv"),
+                   effort_groups=_csv(r + "effort_by_group.csv"), validation=_csv(r + "validation_by_group.csv"),
+                   reasons=_csv(r + "validation_reasons_by_group.csv"), censoring=_csv(r + "censoring_by_group.csv"),
+                   declared=_csv(r + "declared_vs_other_tests.csv"), exploratory=_csv(r + "exploratory_tests.csv"),
+                   semgrep=_csv("results_ext/v3/semgrep_full_bundles_counts.csv"), manual=mc)
+
+
 @app.get("/")
 def index():
     return render_template("index.html")

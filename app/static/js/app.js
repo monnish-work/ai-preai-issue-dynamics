@@ -100,7 +100,7 @@
   $("#phase-select").addEventListener("change", (e) => { S.phase = e.target.value; store.set("phase", S.phase); S.cmp = {}; S.iss = { page: 1 }; route(); });
 
   /* ================= router ================= */
-  const views = { about, results, compare, issues, validation, dataset, limits };
+  const views = { about, latest, results, compare, issues, validation, dataset, limits };
   function route() {
     if ($("#shell").hidden) return;
     const v = (location.hash || "#about").slice(1);
@@ -555,6 +555,62 @@
     </section>`;
   }
 
+
+  /* ================= LATEST RESULTS (version 4: 22-26 November) ================= */
+  async function latest() {
+    const d = await api(`/api/latest?phase=${S.phase}`);
+    const n = (x, k = 2) => (x === "" || x == null || isNaN(+x) ? "–" : (+x).toLocaleString(undefined, { maximumFractionDigits: k }));
+    const pv = (x) => (x === "" || x == null ? "–" : +x < 0.001 ? "<0.001" : n(x, 3));
+    const sig = (x) => (x !== "" && x != null && +x < 0.05 ? ` style="font-weight:700;color:var(--accent, #0B6E5F)"` : "");
+    const pct = (x) => (x === "" || x == null ? "–" : Math.round(+x * 1000) / 10 + " %");
+    const win = d.tag === "ext" ? "Whole history (40 pairs)" : "AI-declaration windows (34 pairs)";
+    const note = S.phase === d.tag ? "" : `<p class="small muted">The selected data set has no version 4 results; showing the AI-declaration windows.</p>`;
+    const tbl = (head, body) => `<div class="table-wrap"><table><thead><tr>${head.map((h, i) => `<th${i > 1 ? ' class="n"' : ""}>${h}</th>`).join("")}</tr></thead><tbody>${body.join("")}</tbody></table></div>`;
+    const sets = ["all pairs", "both >= 10 stars", "strict-rule pairs (tier S)"];
+    const setName = { "all pairs": "All pairs", "both >= 10 stars": "Both ≥ 10 stars", "strict-rule pairs (tier S)": "Strict pairs" };
+    const testRows = (rows, holmKey) => rows.map((r) => `<tr><td>${esc(setName[r.pair_set] || r.pair_set)}</td><td>${esc(r.measure)}</td><td class="n">${r.n_pairs}</td><td class="n">${n(r.AI_declared_median)}</td><td class="n">${n(r.PreAI_median)}</td><td class="n">${r.pairs_AI_lower} of ${r.n_pairs}</td><td class="n">${pv(r.p)}</td><td class="n"${sig(r[holmKey])}>${pv(r[holmKey])}</td><td class="n">${n(r.rank_biserial_r)}</td></tr>`);
+    const H = ["Pair set", "Measure", "Pairs", "AI-declared median", "Pre-AI median", "AI-declared lower in", "p", "p (Holm)", "r"];
+    const eg = d.effort_groups, ai = eg.find((g) => g.group === "AI-declared") || {}, pre = eg.find((g) => g.group === "Pre-AI") || {};
+    const decl = d.declared.filter((r) => r.family === "main" && r.repo_set.startsWith("declared KLOC"));
+    const mlabel = { intro_per_kloc: "Introduced per KLOC", density_mean: "Mean density per KLOC", removed_share: "Share of introduced removed" };
+    const expl = d.exploratory.filter((r) => r.pair_set === "all pairs");
+    const sg = (tag) => d.semgrep.filter((r) => r.tag === tag);
+    main.innerHTML = `
+    <header class="page-head"><p class="eyebrow">Version 4 · 22–26 November · ${win}</p><h1>Latest results</h1>
+      <p>Paired Wilcoxon tests, the ≥ 10-star pairs, tracker agreement by group, lifetimes in days, declared files, the full Semgrep bundles and introductions normalised by development. Switch <b>Data set</b> in the sidebar between the AI-declaration windows and the whole history.</p>${note}</header>
+
+    <section class="section"><div class="panel"><h3>In one paragraph</h3><p>AI-declared repositories show fewer introduced issues per KLOC and a lower density, mostly in maintainability. Once introductions are normalised by the amount of development (real commits or calendar time) the difference disappears; only per changed line does a difference remain, over the whole history. It is not robust to the ≥ 10-star pairs. Lifetimes do not differ, declared files are not worse than the other files, and the full Semgrep bundles change nothing.</p></div></section>
+
+    <section class="section"><div class="section-head"><div><p class="eyebrow">Main tests · paired Wilcoxon · Holm over 4 tests</p><h2>AI-declared minus Pre-AI, inside each pair</h2></div></div>
+      ${tbl(H, testRows(d.main, "p_holm"))}<p class="small muted">r = matched-pairs rank-biserial correlation (negative = lower in AI-declared). Bold = significant after Holm.</p></section>
+
+    <section class="section"><div class="section-head"><div><p class="eyebrow">25 November request</p><h2>Introductions normalised by the amount of development</h2><p>Median per window: AI-declared ${n(ai.real_commits, 0)} real commits, ${n(ai.changed_py_lines, 0)} changed Python lines, ${n(ai.window_years)} years · Pre-AI ${n(pre.real_commits, 0)} commits, ${n(pre.changed_py_lines, 0)} lines, ${n(pre.window_years)} years.</p></div></div>
+      ${tbl(H, testRows(d.effort, "p_holm_3_normalisations"))}<p class="small muted">Holm over the three normalisations; the unnormalised row is for reference.</p></section>
+
+    <section class="section grid g2">
+      <div class="panel"><h3>Tracker agreement with SonarQube, by group</h3>
+        ${tbl(["Group", "Repos", "Identity (median)", "Event (median)", "Below 80 %"], d.validation.map((r) => `<tr><td>${esc(r.group)}</td><td>${r.repositories}</td><td class="n">${r.identity_agreement_median_pct} %</td><td class="n">${r.event_agreement_median_pct} %</td><td class="n">${r.repos_below_80pct_identity}</td></tr>`))}
+        <p class="small muted">Reasons for disagreement (share of each group's disagreements):</p>
+        ${tbl(["Reason", "", "AI-declared", "Pre-AI"], d.reasons.map((r) => `<tr><td colspan="2">${esc(r.reason)}</td><td class="n">${pct(r["AI-declared share"])}</td><td class="n">${pct(r["Pre-AI share"])}</td></tr>`))}
+        <p class="small">Check against git of 40 issue histories from the new repositories: ${Object.entries(d.manual).map(([g, m]) => `${g === "AI" ? "AI-declared" : "Pre-AI"} ${m.correct} of ${m.checked} fully correct`).join(", ")}; the only error is one identity swap (duplicated function).</p></div>
+      <div class="panel"><h3>Lifetimes in days</h3>
+        ${tbl(["Group", "Introduced", "Censored", "Window (median days)", "Range"], d.censoring.map((r) => `<tr><td>${esc(r.group)}</td><td class="n">${n(r.introduced_issues, 0)}</td><td class="n">${pct(r.censored_share)}</td><td class="n">${n(r.window_days_median, 0)}</td><td class="n">${n(r.window_days_min, 0)}–${n(r.window_days_max, 0)}</td></tr>`))}
+        <p class="small muted">Most issues are still open at the end, and windows differ a lot in length, so lifetimes are compared as the restricted mean lifetime over a horizon common to both repositories of a pair (last row of the main tests). Pooled Kaplan–Meier medians in days are driven by single mass-removal events and are not interpreted.</p></div>
+    </section>
+
+    <section class="section"><div class="section-head"><div><p class="eyebrow">Inside AI-declared repositories</p><h2>Files with an AI declaration vs the other files</h2></div></div>
+      ${tbl(["Measure", "", "Repos", "Declared files", "Other files", "Declared lower in", "p", "p (Holm)"], decl.map((r) => `<tr><td colspan="2">${mlabel[r.measure] || r.measure}</td><td class="n">${r.n_repos}</td><td class="n">${n(r.declared_median)}</td><td class="n">${n(r.other_median)}</td><td class="n">${r.repos_declared_lower} of ${r.n_repos}</td><td class="n">${pv(r.p)}</td><td class="n"${sig(r.p_holm)}>${pv(r.p_holm)}</td></tr>`))}
+      <p class="small muted">Repositories with at least 0.2 KLOC of declared and of other code. Declared files are not worse per KLOC; their issues are removed less often, partly because declared files are younger.</p></section>
+
+    <section class="section grid g2">
+      <div class="panel"><h3>Per attribute (exploratory, all pairs)</h3>
+        ${tbl(["Attribute", "Measure", "AI-declared", "Pre-AI", "p (Holm)"], expl.map((r) => `<tr><td>${esc(r.attribute)}</td><td>${esc(r.measure)}</td><td class="n">${n(r.AI_declared_median)}</td><td class="n">${n(r.PreAI_median)}</td><td class="n"${sig(r.p_holm_within_exploratory)}>${pv(r.p_holm_within_exploratory)}</td></tr>`))}</div>
+      <div class="panel"><h3>Semgrep with all replication-package bundles</h3>
+        ${tbl(["Window", "Group", "Security histories (2 → 10 bundles)", "Introduced (2 → 10)"], ["ext", "ext_paired"].map((t) => sg(t).map((r) => { const f = d.semgrep.find((x) => x.tag === t + "_sgfull" && x.group === r.group) || {}; return `<tr><td>${t === "ext" ? "Whole history" : "AI windows"}</td><td>${r.group === "AI" ? "AI-declared" : "Pre-AI"}</td><td class="n">${r.security_histories} → ${f.security_histories || "–"}</td><td class="n">${r.introduced} → ${f.introduced || "–"}</td></tr>`; }).join("")))}
+        <p class="small muted">10 bundles (p/python, security-audit, owasp-top-ten, cwe-top-25, secrets, insecure-transport, sql-injection, command-injection, jwt, xss); 98.9 % of the original findings reproduced. No result changes.</p></div>
+    </section>`;
+  }
+
   /* ================= LIMITATIONS ================= */
   async function limits() {
     const L = [
@@ -567,8 +623,10 @@
       ["Matching is approximate", "Pairs are matched on language, size and popularity. Domain, team size and project maturity still differ within pairs."],
       ["Tracker ambiguity", "Identical warnings are now paired by optimal assignment and moved code is followed across files, but edited lines can still be matched either way. These cases are logged and quantified on the validation page."],
       ["Short declaration windows", "In the main result, three AI-declared repositories have only 5–14 analysed commits after their first AI declaration, and TreeRings added its declarations retroactively to files written earlier. The whole-history data set is kept as a sensitivity analysis."],
-      ["Security coverage", "Semgrep uses two frozen rule bundles and skips test folders, so security counts are lower bounds; security issues are too rare to answer RQ3."],
-      ["A few failed scans", `SonarQube failed on 7 of 360 analysed commits. Those commits are skipped for SonarQube and the issue histories continue across the gap.`],
+      ["Security coverage", "Semgrep was re-run with all ten Python bundles of the replication package (no result changed); it skips test folders, and security issues are too rare to answer RQ3."],
+      ["A few failed scans", `SonarQube failed on about 1 % of the analysed commits. Those commits are skipped for SonarQube and the issue histories continue across the gap.`],
+      ["Amount of development", "Pre-AI windows contain far more development (about 2.5 times as many real commits in the AI-declaration windows). Normalised by real commits or calendar time, the difference in introductions disappears; only per changed line does a difference remain, over the whole history."],
+      ["Confounders", "AI-declared projects are younger, have less experienced developers and are less popular (26 of 40 have fewer than 10 stars). None of this is corrected for; with both repositories at 10 stars or more, no test is significant."],
     ];
     main.innerHTML = `<header class="page-head"><h1>Limitations and threats to validity</h1><p>What these results can and cannot show.</p></header><ul class="limits">${L.map(([b, s]) => `<li><b>${b}</b><span>${s}</span></li>`).join("")}</ul>`;
   }
